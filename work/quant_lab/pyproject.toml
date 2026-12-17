@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prisms-quant"
+version = "1.0.0"
+description = "PRISMS Quant Lab research toolkit (data, backtester, grid-search optimizer)"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.1", "numpy>=1.26", "scipy>=1.11", "plotly>=5.20", "sqlalchemy>=2.0", "requests>=2.31"]
+
+[tool.setuptools.packages.find]
+include = ["prisms_quant*"]
+
+[tool.setuptools.package-data]
+"prisms_quant.templates" = ["*.ipynb"]
+
+[project.entry-points.jupyter_serverproxy_servers]
+quant-lab = "prisms_quant.jupyter_proxy:setup_quantlab"

@@ -1,0 +1,13 @@
+.venv/
+.jupyter/
+node_modules/
+work/quant_lab/frontend/dist/
+work/quant_lab/.state/
+work/data/
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+*.tmp
+.pytest_cache/
+work/Untitled*.ipynb
