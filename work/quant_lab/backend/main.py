@@ -27,7 +27,7 @@ from prisms_quant.data.loader import list_data_files, normalize_ohlcv
 from prisms_quant.data.prisms_client import PRISMSClient
 from prisms_quant.paths import DATA_DIR, QUANT_LAB_DIR
 
-from .routers import data as data_router, paper as paper_router, research, workspace
+from .routers import data as data_router, es as es_router, paper as paper_router, research, workspace
 from .schemas import ConfigUpdate, OptimizeRequest, SymbolsResponse, UploadResult
 from .state import StateManager
 
@@ -35,7 +35,7 @@ app = FastAPI(title="PRISMS Quant Lab API", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                    allow_methods=["*"], allow_headers=["*"])
 state = StateManager()
-for r in (research.router, data_router.router, paper_router.router, workspace.router):
+for r in (research.router, data_router.router, paper_router.router, workspace.router, es_router.router):
     app.include_router(r)
 STARTED = time.time()
 MAX_UPLOAD = 250 * 1024 * 1024
@@ -44,6 +44,9 @@ MAX_UPLOAD = 250 * 1024 * 1024
 @app.on_event("startup")
 def _seed() -> None:
     state.ensure_seeded()
+    import threading
+    from prisms_quant.market import get_sim
+    threading.Thread(target=get_sim, daemon=True, name="es-boot").start()  # warm the ES desk in the background
 
 
 # ---------------------------------------------------------------------------- state

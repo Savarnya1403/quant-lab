@@ -15,6 +15,9 @@ const PortfolioView = lazy(() => import("./views/PortfolioView"));
 const PaperView = lazy(() => import("./views/PaperView"));
 const ExperimentsView = lazy(() => import("./views/ExperimentsView"));
 const ResearchView = lazy(() => import("./views/ResearchView"));
+const EsLiveView = lazy(() => import("./views/es/EsLiveView"));
+const EsOptionsView = lazy(() => import("./views/es/EsOptionsView"));
+const EsQuantView = lazy(() => import("./views/es/EsQuantView"));
 
 interface Toast { id: number; msg: string; kind: "ok" | "err" }
 
@@ -76,7 +79,7 @@ function Shell() {
   // keyboard: g then o/b/w/s/d/p/t/h/r
   useEffect(() => {
     let armed = false;
-    const map: Record<string, any> = { o: "overview", z: "optimize", b: "backtest", w: "walkforward", s: "strategies", d: "data", p: "portfolio", t: "paper", h: "experiments", r: "research" };
+    const map: Record<string, any> = { l: "eslive", x: "esoptions", q: "esquant", o: "overview", z: "optimize", b: "backtest", w: "walkforward", s: "strategies", d: "data", p: "portfolio", t: "paper", h: "experiments", r: "research" };
     const key = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -109,6 +112,9 @@ function Shell() {
             {view === "paper" && <PaperView />}
             {view === "experiments" && <ExperimentsView />}
             {view === "research" && <ResearchView />}
+            {view === "eslive" && <EsLiveView />}
+            {view === "esoptions" && <EsOptionsView />}
+            {view === "esquant" && <EsQuantView />}
           </Suspense>
         )}
         </ErrorBoundary>

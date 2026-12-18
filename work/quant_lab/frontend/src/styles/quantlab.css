@@ -474,3 +474,109 @@ kbd { font-family: var(--ql-mono); font-size: 10px; border: 1px solid #ccc; bord
 .ql-chip__act { border: 0; border-left: 1px solid #cfe8cf; background: none; color: #2e7d32; font-size: 11px; cursor: pointer; padding: 0 6px; }
 .ql-chip__act:hover { background: #dff0df; }
 .ql-sub2 { font-size: 11px; color: #888; margin-top: 2px; }
+
+/* ================================================================== ES desk */
+.ql-view--tabs { grid-template-rows: 70px 34px minmax(0, 1fr); }
+.ql-subtabs { display: flex; gap: 0; background: #fff; border-bottom: 1px solid var(--ql-border); padding: 0 12px; overflow-x: auto; }
+.ql-subtab { border: 0; background: none; padding: 0 14px; font-size: 12.5px; color: #666; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+.ql-subtab:hover { color: #222; background: #fafafa; }
+.ql-subtab.is-active { color: #1b5e20; border-bottom-color: var(--ql-green); font-weight: 600; }
+.ql-esbody { overflow-y: auto; min-height: 0; padding: 8px; }
+.ql-esgrid { display: grid; gap: 8px; align-items: start; }
+.ql-esgrid .span-2 { grid-column: span 2; }
+.ql-esgrid--book { grid-template-columns: 290px minmax(0, 1fr) 250px; }
+.ql-esgrid--book .span-2 { grid-column: 1 / span 2; }
+.ql-esgrid--dom { grid-template-columns: minmax(560px, 1fr) 340px; }
+.ql-esgrid--fp { grid-template-columns: minmax(0, 1fr) 330px; }
+.ql-esgrid--profile { grid-template-columns: minmax(0, 1fr) 330px; }
+.ql-esgrid--surface, .ql-esgrid--bl, .ql-esgrid--garch, .ql-esgrid--reg, .ql-esgrid--arb, .ql-esgrid--vwap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ql-esgrid--garch { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+.ql-esgrid--garch .span-2 { grid-column: span 2; }
+
+/* L2 book */
+.ql-l2 { width: 100%; border-collapse: collapse; font-family: var(--ql-mono); font-size: 11.5px; }
+.ql-l2 th { font-family: var(--ql-font); font-size: 10.5px; color: #888; text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--ql-border); font-weight: 600; }
+.ql-l2 td { padding: 1px 6px; text-align: right; }
+.ql-l2 td.px { font-weight: 700; }
+.ql-l2 tr.is-ask td.px { color: #c62828; }
+.ql-l2 tr.is-bid td.px { color: #00796b; }
+.ql-l2 td.bar { width: 42%; position: relative; }
+.ql-l2 td.bar i { display: block; height: 11px; }
+.ql-l2 tr.is-ask td.bar i { background: rgba(239,83,80,0.35); }
+.ql-l2 tr.is-bid td.bar i { background: rgba(38,166,154,0.35); }
+.ql-l2__mid td { text-align: center !important; background: #f7f7f7; color: #555; font-size: 11px; padding: 3px !important; border-block: 1px solid var(--ql-border); }
+.ql-imbal { display: flex; align-items: center; gap: 6px; font-size: 11px; padding: 6px 8px; color: #555; }
+.ql-imbal > div { flex: 1; height: 8px; background: rgba(239,83,80,0.45); }
+.ql-imbal > div i { display: block; height: 100%; background: rgba(38,166,154,0.8); transition: width .3s; }
+.ql-imbal--lg > div { height: 14px; }
+.ql-tape { font-family: var(--ql-mono); font-size: 11px; max-height: 460px; overflow-y: auto; }
+.ql-tape__row { display: grid; grid-template-columns: 64px 64px 40px 1fr; padding: 1px 8px; border-bottom: 1px solid var(--ql-hair); }
+.ql-tape__row.is-buy { color: #00796b; }
+.ql-tape__row.is-sell { color: #c62828; }
+.ql-tape__row.is-big { font-weight: 700; background: #fffbe6; }
+
+/* DOM */
+.ql-dom { width: 100%; border-collapse: collapse; font-family: var(--ql-mono); font-size: 12px; }
+.ql-dom th { position: sticky; top: 0; background: #fafafa; font-family: var(--ql-font); font-size: 10.5px; color: #777; font-weight: 600; padding: 5px 6px; border-bottom: 1px solid var(--ql-border); text-align: center; }
+.ql-dom td { padding: 0 6px; height: 20px; border-bottom: 1px solid #f4f4f4; text-align: center; }
+.ql-dom td.ord { color: #999; font-size: 11px; width: 52px; }
+.ql-dom td.sz { position: relative; width: 110px; }
+.ql-dom td.sz i { position: absolute; top: 2px; bottom: 2px; }
+.ql-dom td.sz.bid i { right: 0; background: rgba(38,166,154,0.28); }
+.ql-dom td.sz.ask i { left: 0; background: rgba(239,83,80,0.28); }
+.ql-dom td.sz span { position: relative; font-weight: 600; }
+.ql-dom td.sz.bid { color: #00695c; }
+.ql-dom td.sz.ask { color: #b71c1c; }
+.ql-dom td.px { font-weight: 700; background: #f7f7f7; width: 90px; transition: background .2s; }
+.ql-dom tr.is-bb td.px { background: #d7f2ee; }
+.ql-dom tr.is-ba td.px { background: #fadcdc; }
+.ql-dom tr.is-last td.px { outline: 2px solid #222; outline-offset: -2px; }
+.ql-dom td.px.flash-buy { background: #26a69a !important; color: #fff; }
+.ql-dom td.px.flash-sell { background: #ef5350 !important; color: #fff; }
+.ql-dom td.vs { color: #c62828; width: 60px; font-size: 11px; }
+.ql-dom td.vb { color: #00796b; width: 60px; font-size: 11px; }
+.ql-dom th.vp, .ql-dom td.vp { width: 26%; text-align: left; }
+.ql-dom td.vp i { display: inline-block; height: 10px; vertical-align: middle; }
+.ql-dom td.vp i.s { background: rgba(239,83,80,0.55); }
+.ql-dom td.vp i.b { background: rgba(38,166,154,0.55); }
+.ql-domstats { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
+.ql-legend { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #555; line-height: 1.45; }
+.ql-legend i { display: inline-block; width: 12px; height: 10px; vertical-align: middle; margin: 0 2px; }
+.lg-bb { background: #d7f2ee; } .lg-ba { background: #fadcdc; } .lg-last { outline: 2px solid #222; outline-offset: -2px; } .lg-fb { background: #26a69a; } .lg-fs { background: #ef5350; }
+
+/* Footprint */
+.ql-fpwrap { overflow: auto; max-height: 720px; }
+.ql-fp { display: block; font-family: var(--ql-mono); }
+.ql-fp .fp-axis { font-size: 10px; fill: #888; }
+.ql-fp .fp-head { font-size: 11px; fill: #444; font-weight: 600; font-family: var(--ql-font); }
+.ql-fp .fp-cell { font-size: 10.5px; fill: #1f1f1f; }
+.ql-fp .fp-x { font-size: 9px; fill: rgba(0,0,0,0.35); }
+.ql-fp .fp-imb-b, b.fp-imb-b { fill: #004d40; color: #00796b; font-weight: 800; }
+.ql-fp .fp-imb-s, b.fp-imb-s { fill: #7f0000; color: #c62828; font-weight: 800; }
+.ql-fp .fp-delta { font-size: 11px; font-weight: 700; }
+.ql-fp .fp-delta.pos { fill: #00796b; } .ql-fp .fp-delta.neg { fill: #c62828; }
+.ql-fp .fp-vol { font-size: 10px; fill: #888; }
+
+/* options / quant */
+.ql-exp { display: flex; gap: 2px; }
+.ql-exp i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
+.ql-heatnote { font-size: 11.5px; color: #666; padding: 6px 10px; border-top: 1px solid var(--ql-hair); }
+.ql-formula { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; background: #fbfbf7; border: 1px solid #ecebe0; padding: 10px 14px; font-size: 15px; line-height: 1.7; color: #222; }
+.ql-formula__big { font-size: 22px; }
+.ql-formula__nums { font-family: var(--ql-mono); font-size: 13px; }
+.ql-formula__note { font-family: var(--ql-font); font-size: 11.5px; color: #666; margin-top: 4px; }
+.ql-statrow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-bottom: 6px; }
+.ql-statrow > div { border: 1px solid var(--ql-hair); padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
+.ql-statrow span { font-size: 10.5px; color: #888; }
+.ql-statrow b { font-family: var(--ql-mono); font-size: 13px; }
+.ql-regnow { display: flex; flex-direction: column; gap: 4px; }
+.ql-regnow > div { display: grid; grid-template-columns: 14px 1fr auto auto; gap: 8px; align-items: center; font-size: 12px; padding: 4px 6px; border: 1px solid var(--ql-hair); }
+.ql-regnow > div.is-on { border-color: #222; background: #fafafa; }
+.ql-regnow i, .ql-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.ql-regnow span { font-family: var(--ql-mono); font-size: 11px; color: #555; }
+.ql-conf { border-collapse: collapse; font-size: 12px; width: 100%; }
+.ql-conf th, .ql-conf td { border: 1px solid var(--ql-hair); padding: 3px 8px; text-align: right; }
+.ql-conf th { background: #fafafa; font-weight: 600; font-size: 11px; color: #666; }
+.ql-conf td:first-child { text-align: left; color: #555; }
+.ql-conf td.diag { background: #eef7ee; font-weight: 700; }
+.ql-fullrow { grid-column: 1 / -1; }

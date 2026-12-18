@@ -4,7 +4,8 @@ import type { QuantState } from "./types";
 
 export type ViewId =
   | "overview" | "optimize" | "backtest" | "walkforward" | "strategies"
-  | "data" | "portfolio" | "paper" | "experiments" | "research";
+  | "data" | "portfolio" | "paper" | "experiments" | "research"
+  | "eslive" | "esoptions" | "esquant";
 
 export interface Intent {
   strategy_key?: string;
@@ -29,7 +30,8 @@ export const useApp = () => useContext(C);
 
 const parseHash = (): ViewId => {
   const v = window.location.hash.replace(/^#\/?/, "").split("?")[0] as ViewId;
-  return (["overview", "optimize", "backtest", "walkforward", "strategies", "data", "portfolio", "paper", "experiments", "research"] as ViewId[]).includes(v) ? v : "optimize";
+  return (["overview", "optimize", "backtest", "walkforward", "strategies", "data", "portfolio", "paper", "experiments", "research",
+    "eslive", "esoptions", "esquant"] as ViewId[]).includes(v) ? v : "optimize";
 };
 
 export function AppProvider({ children, notify }: { children: ReactNode; notify: Ctx["notify"] }) {

@@ -12,10 +12,17 @@ Quant research platform for PRISMS. JupyterLab is one module (Research); the app
 | Data | Sources (PRISMS / uploads / synthetic), candlesticks, quality report, correlation, raw rows |
 | Portfolio | Equal / inverse-vol / risk-parity / min-var / max-Sharpe, risk contributions, VaR/CVaR (hist, Gaussian, Cornish-Fisher), stress tests |
 | Paper | Replay-based paper trading: next-open fills, slippage/commission, pre-trade risk limits, blotter, positions, event log |
+| ES Live | Simulated CME E-mini: L2 order book + liquidity heatmap + time & sales, DOM ladder with order counts, footprint (sellers × buyers per price, imbalances, POC, delta), price & volume profile (POC/VA/HVN/LVN, VWAP ±σ, bell fit) |
+| ES Options | Live 3D implied-vol surface (6 expiries, SVI), smiles/term structure/skew, chain with greeks; Breeden–Litzenberger implied density: call prices → ∂C/∂K → e^{rT}∂²C/∂K², probability heatmap (10-pt bands) behind candles + forward cone, per-expiry bell curves vs lognormal |
+| ES Quant | GARCH(1,1) σ²ₜ₊₁ = ω + αε²ₜ + βσ²ₜ live forecast + clustering diagnostics; 3-state HMM regimes; exchange (cross-venue latency) and statistical (ES/NQ cointegration, SPY basis) arbitrage; VWAP / value-area / IB strategies + execution algos |
 | History | Every sweep archived with provenance; compare two side by side |
 | Research | Embedded JupyterLab, notebooks from templates, API cheatsheet |
 
-Keyboard: `g` then `o z b w s d p t h r` jumps between modules.
+Keyboard: `g` then `o z b w s d p t h r` (and `l x q` for the ES desk) jumps between modules.
+
+The ES desk runs on one process-wide simulator (`prisms_quant/market/`): a regime-switching order-book model where
+price emerges from order flow, a regime-switching GARCH daily history, and an SVI surface driven by the GARCH forecast
+and intraday leverage. All ES data is simulated.
 
 ## Run
 ```bash
@@ -26,7 +33,7 @@ docker compose up --build        # Docker: jupyter/scipy-notebook base, token "p
 * Starter notebook: http://localhost:8888/lab/tree/quant_lab/templates/starter_momentum.ipynb — drag the dashboard tab beside it for split-screen.
 * PRISMS data: set `PRISMS_DB_URL` (Postgres/Timescale, table `PRISMS_OHLCV_TABLE`) or `PRISMS_API_URL` + `PRISMS_API_KEY`. With neither, a deterministic synthetic 10-asset universe (2017–2024) is used.
 * Upload CSV/Parquet by dragging onto the dashboard, or drop files in `work/data/` and `load("file.csv")`.
-* Tests: `.venv/bin/python -m pytest work/quant_lab/tests` (30 tests)
+* Tests: `.venv/bin/python -m pytest work/quant_lab/tests` (40 tests)
 * User strategies run in-process (same trust level as a notebook) — this is a single-user sandbox.
 
 ## How live updates work

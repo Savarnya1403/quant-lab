@@ -11,6 +11,9 @@ export const NAV: { id: ViewId; label: string; icon: JSX.Element; group: number 
   { id: "data", label: "Data", group: 2, icon: I("M10 2c4 0 7 1.3 7 3s-3 3-7 3-7-1.3-7-3 3-3 7-3zM3 5v10c0 1.7 3 3 7 3s7-1.3 7-3V5M3 10c0 1.7 3 3 7 3s7-1.3 7-3") },
   { id: "portfolio", label: "Portfolio", group: 2, icon: I("M10 2a8 8 0 108 8h-8zM12 1v7h7a7 7 0 00-7-7z") },
   { id: "paper", label: "Paper", group: 2, icon: I("M10 2v3M10 15v3M4 10H1M19 10h-3M5 5l2 2M13 13l2 2M15 5l-2 2M7 13l-2 2M10 7a3 3 0 110 6 3 3 0 010-6z") },
+  { id: "eslive", label: "ES Live", group: 4, icon: I("M3 4h5M3 8h8M3 12h4M3 16h9M13 4h4M15 8h2M12 12h5M14 16h3") },
+  { id: "esoptions", label: "ES Options", group: 4, icon: I("M2 16c3 0 4-10 8-10s5 10 8 10M2 18h16") },
+  { id: "esquant", label: "ES Quant", group: 4, icon: I("M2 15l3-5 3 3 3-8 3 6 4-4M2 18h16") },
   { id: "experiments", label: "History", group: 3, icon: I("M10 4v6l4 2M10 1a9 9 0 11-9 9") },
   { id: "research", label: "Research", group: 3, icon: I("M4 2h9l3 3v13H4zM7 8h6M7 11h6M7 14h4") },
 ];
